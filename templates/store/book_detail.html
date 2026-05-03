@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/store.css' %}">
+{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="modal-content mx-auto" style="max-width: 800px;">
+        <div class="row g-4 align-items-center">
+            <div class="col-md-5">
+                <img src="{{ book.thumbnail.url }}" class="img-fluid modal-cover" alt="{{ book.title }}">
+            </div>
+            <div class="col-md-7">
+                <h3 class="modal-title">{{ book.title }}</h3>
+                <p><strong>Author:</strong> {{ book.author }}</p>
+                <p><strong>Genre:</strong> {{ book.genre }}</p>
+                
+                {% if discount > 0 %}
+                    <p><strong>Price:</strong> <del>MVR {{ book.price }}</del> <span style="color: #D6A758;">MVR {{ discounted_price }}</span></p>
+                {% else %}
+                    <p><strong>Price:</strong> MVR {{ book.price }}</p>
+                {% endif %}
+                
+                <p>{{ book.description }}</p>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {% if is_members_pick and not user.is_authenticated %}
+                        <a href="{% url 'login' %}" class="btn btn-warning">
+                            Login to Access Discount
+                        </a>
+                    {% else %}
+                        <button type="submit" name="add_to_cart" class="btn btn-primary">
+                            {% if discount > 0 %}
+                                Add to Cart – MVR {{ discounted_price }}
+                            {% else %}
+                                Add to Cart – MVR {{ book.price }}
+                            {% endif %}
+                        </button>
+                    {% endif %}
+
+                    <a href="{% url 'catalog' %}" class="btn btn-outline-secondary">Back to Catalog</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if discount > 0 %}
+    <p><strong>Price:</strong> <del>MVR {{ book.price }}</del>
+       <span style="color: #D6A758;">MVR {{ discounted_price }}</span>
+       <span class="badge bg-warning text-dark">Members 10% OFF</span>
+    </p>
+{% elif book.title == "The Viscount Who Loved Me" %}
+    <p><strong>Price:</strong> MVR {{ book.price }}</p>
+    <p class="text-muted">Login to get 10% OFF as a member.</p>
+{% else %}
+    <p><strong>Price:</strong> MVR {{ book.price }}</p>
+{% endif %}
+
+{% endblock %}

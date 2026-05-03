@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/store.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="checkout-success-card text-center mx-auto">
+        <div class="success-icon">✔</div>
+        <h2 class="mb-3">Thank You for Your Order!</h2>
+        <p class="mb-4">An owl will arrive with your magical reads before the next moonrise🌙</p>
+        <a href="{% url 'catalog' %}" class="btn btn-primary">Continue Browsing</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_styles %}
+<style>
+.checkout-success-card {
+    background-color: #1F1B24; /* Midnight Ash */
+    color: #F3E9D2; /* Parchment Glow */
+    border-radius: 15px;
+    padding: 40px;
+    max-width: 600px;
+    border: 3px solid transparent;
+    background-image: linear-gradient(#1F1B24, #1F1B24),
+                      linear-gradient(45deg, #4C2A4D, #D6A758); /* Plum + Starlight */
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow: 0 0 20px rgba(214, 167, 88, 0.6),
+                0 0 40px rgba(76, 42, 77, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.checkout-success-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(214, 167, 88, 0.7),
+                0 0 45px rgba(76, 42, 77, 0.6);
+}
+.success-icon {
+    font-size: 50px;
+    color: #D6A758; /* Starlight */
+    margin-bottom: 20px;
+}
+.btn-primary {
+    background-color: #D6A758; /* Starlight */
+    border-color: #D6A758;
+    color: #1F1B24;
+}
+.btn-primary:hover {
+    background-color: #A99ABF; /* Smoky Lavender */
+    border-color: #A99ABF;
+    color: #fff;
+}
+.checkout-success-card h2 {
+    color: #D6A758 !important; /* Starlight */
+}
+</style>
+{% endblock %}

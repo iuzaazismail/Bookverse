@@ -1,0 +1,170 @@
+/* ===========================
+   Dashboard Styles
+   =========================== */
+.dashboard-container {
+    background-color: #F3E9D2; /* Parchment Glow */
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(76, 42, 77, 0.2);
+}
+
+.dashboard-title {
+    color: #D6A758; /* Starlight */
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.dashboard-section {
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #1F1B24; /* Midnight Ash */
+    color: #F3E9D2;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(214, 167, 88, 0.3);
+}
+
+.dashboard-section h2 {
+    color: #D6A758;
+}
+
+.dashboard-links {
+    display: flex;
+    gap: 10px;
+}
+
+.dashboard-links .btn {
+    background-color: #4C2A4D; /* Ink Plum */
+    color: #F3E9D2;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.dashboard-links .btn:hover {
+    background-color: #D6A758;
+    color: #1F1B24;
+}
+
+.btn-logout {
+    background-color: #A99ABF; /* Smoky Lavender */
+}
+
+/* ===========================
+   Auth Page Container
+   =========================== */
+.auth-container {
+    background-color: #1F1B24; /* Midnight Ash */
+    color: #F3E9D2; /* Parchment Glow */
+    border-radius: 15px;
+    padding: 40px;
+    max-width: 450px;
+    margin: 60px auto;
+    border: 3px solid transparent;
+    background-image: linear-gradient(#1F1B24, #1F1B24),
+                      linear-gradient(45deg, #4C2A4D, #D6A758); /* Plum + Starlight */
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow: 0 0 20px rgba(214, 167, 88, 0.6),
+                0 0 40px rgba(76, 42, 77, 0.5);
+    text-align: center;
+}
+
+/* Title */
+.auth-container h2 {
+    font-family: 'Forum', serif;
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: #D6A758; /* Starlight */
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    font-family: 'Forum', serif;
+    font-size: 1.1rem;
+    color: #F3E9D2; /* Parchment Glow */
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* Input Fields */
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid #A99ABF; /* Smoky Lavender */
+    background-color: #2A2433;
+    color: #F3E9D2;
+    font-size: 1rem;
+    font-family: 'Crimson Pro', serif;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus {
+    border-color: #D6A758; /* Starlight */
+    box-shadow: 0 0 10px rgba(214, 167, 88, 0.6);
+}
+
+/* Error Messages */
+.error {
+    color: #FF6B6B;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+/* Submit Button */
+.btn-auth {
+    background-color: #D6A758; /* Starlight */
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-family: 'Forum', serif;
+    font-size: 1.1rem;
+    color: #1F1B24; /* Midnight Ash */
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-auth:hover {
+    background-color: #A99ABF; /* Smoky Lavender */
+    color: #fff;
+    box-shadow: 0 0 15px rgba(169, 154, 191, 0.6);
+}
+
+/* Switch Link (Login/Register) */
+.auth-switch {
+    margin-top: 15px;
+    font-size: 0.95rem;
+}
+
+.auth-switch a {
+    color: #D6A758; /* Starlight */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.auth-switch a:hover {
+    color: #A99ABF; /* Smoky Lavender */
+}
+
+/* Forgot Password Link */
+.forgot-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #D6A758; /* Star Gold */
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.forgot-link:hover {
+    color: #A99ABF; /* Smoky Lavender */
+    text-decoration: underline;
+}

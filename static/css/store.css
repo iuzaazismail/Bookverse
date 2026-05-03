@@ -1,0 +1,482 @@
+/* CATALOG PAGE */
+/* Heading */
+.catalog-heading,
+h1.text-center {
+  font-family: 'Rosarivo', serif;
+  font-size: 2.5rem;
+  font-weight: normal;
+  color: #4C2A4D;
+}
+body {
+  background-color: #F3E9D2 !important;
+  font-family: 'Georgia', serif !important;
+}
+
+/* Toolbar */
+.catalog-toolbar {
+  background-color: #1F1B24;
+  padding: 1rem;
+  border-radius: 12px;
+}
+.catalog-toolbar .form-control,
+.catalog-toolbar .form-select {
+  max-width: 240px;
+  background: #1F1B24;
+  color: #F3E9D2 !important;
+  border: 3px solid transparent;
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+  background-image: linear-gradient(#1F1B24, #1F1B24),
+                    linear-gradient(45deg, #4C2A4D, #D6A758);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.catalog-toolbar .form-control::placeholder {
+  color: #E8D8B9;
+  opacity: 0.9;
+}
+.catalog-toolbar .form-control { caret-color: #D6A758; }
+.catalog-toolbar .form-control:focus,
+.catalog-toolbar .form-select:focus {
+  outline: none !important;
+  box-shadow: 0 0 12px 3px rgba(214, 167, 88, 0.6),
+              0 0 24px 6px rgba(76, 42, 77, 0.5);
+}
+.catalog-toolbar .form-select {
+  background-image: linear-gradient(#1F1B24, #1F1B24),
+                    linear-gradient(45deg, #4C2A4D, #D6A758),
+                    url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='%23D6A758' d='M3.204 5h9.592L8 10.481z'/%3e%3c/svg%3e");
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-position: center, center, right .75rem center;
+  background-size: auto, auto, 16px 12px;
+}
+.catalog-toolbar .form-select option {
+  background-color: #4C2A4D;
+  color: #F3E9D2;
+}
+
+/* Apply button */
+.apply-btn {
+  background-color: #D6A758;
+  color: #1F1B24;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  transition: all 0.25s ease;
+}
+.apply-btn:hover {
+  background-color: #A99ABF;
+  color: #fff;
+}
+
+/* Book Cards */
+.book-card {
+  background-color: #fff6ee !important;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 30px;
+  cursor: pointer;
+  border: 3px solid transparent;
+  background-image: linear-gradient(#fff6ee, #fff6ee),
+                    linear-gradient(45deg, #4C2A4D, #D6A758);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.book-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 12px 3px rgba(214, 167, 88, 0.6),
+              0 0 24px 6px rgba(76, 42, 77, 0.5);
+}
+.book-thumbnail {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 500px !important;
+  object-fit: contain !important;
+  background-color: #fff !important;
+  border-radius: 12px;
+}
+
+/* Modal */
+.modal-dialog.modal-xl { max-width: 900px !important; }
+.modal-content {
+  background-color: #1F1B24 !important;
+  color: #F3E9D2 !important;
+  border-radius: 15px !important;
+  padding: 20px !important;
+  border: 3px solid transparent;
+  background-image: linear-gradient(#1F1B24, #1F1B24),
+                    linear-gradient(45deg, #4C2A4D, #D6A758);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  transition: box-shadow 0.3s ease;
+}
+.modal-content:hover {
+  box-shadow: 0 0 12px 3px rgba(214, 167, 88, 0.6),
+              0 0 24px 6px rgba(76, 42, 77, 0.5);
+}
+.modal-title {
+  color: #D6A758 !important;
+}
+.modal-body p {
+  color: #F3E9D2 !important;
+}
+.modal-body strong {
+  color: #D6A758 !important;
+}
+.modal-cover {
+  width: 100% !important;
+  max-width: 260px !important;
+  height: auto !important;
+  border-radius: 10px !important;
+  box-shadow: 0 0 8px rgba(0,0,0,0.3) !important;
+}
+@media (max-width: 768px) {
+  .modal-cover { max-width: 220px !important; }
+}
+.modal .btn-primary {
+  background-color: #D6A758 !important;
+  color: #1F1B24 !important;
+  border: none !important;
+  transition: all 0.3s ease !important;
+}
+.modal .btn-primary:hover {
+  background-color: #A99ABF !important;
+  color: #fff !important;
+}
+.modal .btn-outline-secondary {
+  color: #D6A758 !important;
+  border: 2px solid #D6A758 !important;
+  background-color: transparent !important;
+  transition: all 0.3s ease !important;
+}
+.modal .btn-outline-secondary:hover {
+  background-color: #A99ABF !important;
+  color: #fff !important;
+  border-color: #A99ABF !important;
+}
+.book-card .book-price {
+  color: #6c757d !important;
+  margin-top: 0.25rem;
+}
+
+/* Match catalog modal look + glow */
+.modal-content {
+  background-color: #1F1B24 !important;
+  color: #F3E9D2 !important;
+  border-radius: 15px !important;
+  padding: 20px !important;
+  border: 3px solid transparent;
+  background-image: linear-gradient(#1F1B24, #1F1B24),
+                    linear-gradient(45deg, #4C2A4D, #D6A758);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  transition: box-shadow 0.3s ease;
+
+  /* NEW: Give space so glow is visible in carousel */
+  margin: 20px auto;
+  max-width: 95%;
+}
+
+/* Softer glow visible on all sides */
+.modal-content:hover {
+  box-shadow: 0 0 20px rgba(214, 167, 88, 0.6),
+              0 0 40px rgba(76, 42, 77, 0.5);
+}
+
+/* Ensure carousel items don't hide the glow */
+.carousel-item {
+  background: transparent !important;
+}
+
+/* Move carousel arrows outside content area */
+.carousel-control-prev.outside-control,
+.carousel-control-next.outside-control {
+  width: 5%;
+}
+
+.carousel-control-prev.outside-control {
+  left: -60px;
+}
+
+.carousel-control-next.outside-control {
+  right: -60px;
+}
+
+/* Keep controls vertically centered and style them */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-color: #4C2A4D; /* Ink Plum */
+  background-size: 100% 100%;
+  border-radius: 50%;
+  padding: 20px;
+}
+
+/* Hover glow for arrows */
+.carousel-control-prev.outside-control:hover .carousel-control-prev-icon,
+.carousel-control-next.outside-control:hover .carousel-control-next-icon {
+  box-shadow: 0 0 12px 3px rgba(214, 167, 88, 0.6),
+              0 0 24px 6px rgba(76, 42, 77, 0.5);
+}
+
+/* Promo Card */
+/* Promo Section Row - override Bootstrap */
+.promo-section .row {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  display: flex;
+  justify-content: center;
+  gap: 50px; /* space between cards */
+}
+
+/* Midnight Ash promo cards */
+.promo-card {
+  background-color: #1F1B24;
+  color: #F3E9D2;
+  border-radius: 15px;
+  padding: 15px;
+  border: 3px solid transparent;
+  background-image: linear-gradient(#1F1B24, #1F1B24),
+                    linear-gradient(45deg, #4C2A4D, #D6A758);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+/* Midnight Ash Free Chapter card */
+.free-chapter-card {
+  background-color: #1F1B24;
+  color: #F3E9D2;
+  border-radius: 15px;
+  padding: 15px;
+  border: 3px solid transparent;
+  background-image: linear-gradient(#1F1B24, #1F1B24),
+                    linear-gradient(45deg, #4C2A4D, #D6A758);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+/* Hover effects for promo cards */
+.promo-card,
+.free-chapter-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.promo-card:hover,
+.free-chapter-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px rgba(214, 167, 88, 0.6),
+                0 0 40px rgba(76, 42, 77, 0.5);
+}
+
+/* Keep headings and text readable */
+.free-chapter-card h5,
+.free-chapter-card p {
+  color: #F3E9D2;
+}
+
+/* Title spacing under images */
+.promo-card h5,
+.free-chapter-card h5 {
+  margin-top: 20px; /* push title lower from image */
+}
+
+/* Promo image styling */
+.promo-image img {
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+
+.promo-text {
+  font-size: 0.9rem;
+}
+
+/* Genre Section Styling */
+.genre-card {
+  width: 130px;
+  height: 130px;
+  background-color: #4C2A4D; /* Ink Plum */
+  border-radius: 50%;
+  border: 3px solid #D6A758; /* Starlight border */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: 'Rosarivo', serif; /* Vintage look */
+  font-size: 1rem;
+  font-weight: bold;
+  color: #F3E9D2; /* Parchment Glow */
+  transition: all 0.3s ease;
+  box-shadow: 0 0 8px rgba(0,0,0,0.2);
+}
+
+.genre-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 20px rgba(214, 167, 88, 0.8),
+              0 0 40px rgba(214, 167, 88, 0.5);
+  border-color: #F3E9D2; /* Parchment Glow border */
+}
+
+.genre-card h5 {
+  margin: 0;
+  font-size: 1.1rem;
+  text-shadow: 0 0 5px rgba(214, 167, 88, 0.6); /* Glow text */
+}
+
+/* Make sure they fit in one row */
+.genre-section .row {
+  gap: 20px;
+}
+
+/* Member’s Lounge */
+.members-lounge {
+  /* subtle separation from promo row */
+  margin-top: 3rem;
+}
+
+.members-lounge .section-title {
+  font-family: 'Rosarivo', serif;
+  color: #4C2A4D; /* Star Gold */
+  font-weight: normal;
+}
+
+.welcome-chip {
+  background: rgba(214,167,88,0.15);
+  color: #D6A758;
+  border: 1px solid #D6A758;
+  border-radius: 999px;
+  padding: .35rem .75rem;
+  font-size: .9rem;
+}
+
+/* Gradient‑border Midnight Ash card with hover lift + glow (catalog match) */
+.ml-card {
+  background-color: #1F1B24;
+  color: #F3E9D2;
+  border-radius: 16px;
+  padding: 20px;
+  border: 3px solid transparent;
+  background-image:
+    linear-gradient(#1F1B24,#1F1B24),
+    linear-gradient(45deg,#4C2A4D,#D6A758);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.ml-card:hover {
+  box-shadow:
+    0 0 12px 3px rgba(214,167,88,.6),
+    0 0 24px 6px rgba(76,42,77,.5);
+}
+
+/* Cover and text */
+.ml-cover {
+  max-width: 260px;
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 0 8px rgba(0,0,0,.25);
+}
+.ml-title {
+  color: #F3E9D2;
+  margin-bottom: .25rem;
+}
+.ml-author {
+  color: #E8D8B9;
+  margin-bottom: .75rem;
+  font-style: italic;
+}
+.ml-blurb {
+  color: #F3E9D2;
+  opacity: .9;
+}
+
+/* Buttons — uses your starlight / dusty lilac system */
+.btn-stargold {
+  background-color: #D6A758 !important; /* Star Gold */
+  color: #1F1B24 !important;
+  border: none !important;
+  transition: all .25s ease;
+}
+.btn-stargold:hover {
+  background-color: #A99ABF !important; /* Dusty Lilac */
+  color: #fff !important;
+}
+
+.btn-outline-stargold {
+  background: transparent !important;
+  color: #D6A758 !important;
+  border: 2px solid #D6A758 !important;
+  transition: all .25s ease;
+}
+.btn-outline-stargold:hover {
+  background-color: #A99ABF !important; /* Dusty Lilac */
+  color: #fff !important;
+  border-color: #A99ABF !important;
+}
+
+.ml-lock-hint {
+  color: #E8D8B9;
+  font-size: .95rem;
+  opacity: .95;
+}
+
+/* Button Styles */
+/* Filled buttons */
+.btn-primary {
+  background-color: #D6A758 !important; /* Starlight */
+  color: #1F1B24 !important; /* Midnight Ash text */
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #A99ABF !important; /* Dusty Lilac */
+  color: #FFFFFF !important; /* White text */
+}
+
+/* Outline buttons */
+.btn-outline-secondary {
+  background-color: transparent !important;
+  color: #D6A758 !important; /* Starlight text */
+  border: 2px solid #D6A758 !important; /* Starlight border */
+  transition: all 0.3s ease;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #A99ABF !important; /* Dusty Lilac fill */
+  color: #FFFFFF !important; /* White text */
+  border-color: #A99ABF !important; /* Lilac border */
+}
+
+/* Target exact sections */
+.container h2,  /* Your Cart, Magical Genres */
+.container h4,  /* Total MVR text */
+.promo-section h5, /* Try a Free Chapter, Featured Books titles */
+.section-title {
+    color: #4C2A4D !important;
+}
+
+.contact-info h2,
+.contact-form h2 {
+    color: #D6A758; /* Starlight */
+}
+.no-results {
+    background: #F3E9D2; /* Parchment Glow */
+    border: 2px dashed #A99ABF; /* Smoky Lavender */
+    border-radius: 12px;
+    padding: 2rem;
+    color: #4C2A4D; /* Ink Plum */
+    max-width: 500px;
+    margin: 2rem auto;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #4C2A4D, #A99ABF) !important; /* Ink Plum → Smoky Lavender */
+    color: #D6A758  !important; /* Parchment Glow text */
+    border: none !important;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(31, 27, 36, 0.4);
+}

@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/store.css' %}">
+{% endblock %}
+
+{% block title %}Home - Ink & Ether{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+  <!-- Featured Books Carousel -->
+  <section class="mb-5">
+    <h2 class="text-center mb-4">Featured Books</h2>
+    <div id="featuredBooksCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+      <div class="carousel-inner">
+
+        {% for book in featured_books %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+          <div class="container">
+            <div class="modal-content">
+              <div class="row g-4 align-items-center">
+
+                <!-- Book Cover -->
+                <div class="col-12 col-md-5 d-flex justify-content-center">
+                  <img src="{{ book.thumbnail.url }}" alt="{{ book.title }}" class="modal-cover img-fluid">
+                </div>
+
+                <!-- Book Details -->
+                <div class="col-12 col-md-7 text-center text-md-start">
+                  <h3 class="modal-title mb-3">{{ book.title }}</h3>
+                  <p class="mb-1"><strong>Author:</strong> {{ book.author }}</p>
+                  <p class="mb-1"><strong>Genre:</strong> {{ book.genre.name }}</p>
+                  <p class="mb-3"><strong>Price:</strong> MVR {{ book.price }}</p>
+                  <p class="lead">{{ book.description }}</p>
+
+                  <div class="d-flex flex-column flex-sm-row gap-2 mt-3 justify-content-center justify-content-md-start">
+                    <a href="{% url 'read_trial' book.id %}" class="btn btn-outline-secondary">Read Now</a>
+                    <form action="{% url 'add_to_cart' book.id %}" method="POST">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-primary w-100">Add to Cart</button>
+                    </form>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+
+      </div>
+
+      <!-- Controls -->
+      <button class="carousel-control-prev outside-control" type="button" data-bs-target="#featuredBooksCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next outside-control" type="button" data-bs-target="#featuredBooksCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Magical Genres Section -->
+  <section class="my-5 genre-section">
+    <h2 class="text-center mb-4">Magical Genres</h2>
+    <div class="row justify-content-center text-center g-3">
+      {% for genre in genres %}
+      <div class="col-6 col-md-auto">
+        <a href="{% url 'catalog' %}?genre={{ genre.id }}" class="text-decoration-none">
+            <div class="genre-card">
+                <h5>{{ genre.name }}</h5>
+            </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+<!-- Promo Section -->
+<section class="mb-5">
+  <h2 class="text-center mb-4">Try a Free Chapter</h2>
+  <div class="row g-4 align-items-center justify-content-center">
+
+    <!-- Right Promo: Member's Lounge (moved to left) -->
+    <div class="col-12 col-sm-6 col-md-3">
+      <a href="{% url 'book_detail' members_pick_book.id %}" class="text-decoration-none">
+        <div class="promo-card text-center">
+          <h5 class="promo-title">Member's Lounge</h5>
+          <div class="promo-image">
+            <img src="{{ members_pick_book.thumbnail.url }}" alt="{{ members_pick_book.title }}" class="img-fluid">
+          </div>
+          <p class="promo-text">
+            Enjoy <strong>10% off</strong> this month's featured book.
+          </p>
+        </div>
+      </a>
+    </div>
+
+    <!-- Spotlight Book -->
+    <div class="col-12 col-sm-6 col-md-4 text-center">
+      <a href="{% url 'read_trial' free_chapter_book.id %}" class="text-decoration-none">
+        <div class="free-chapter-card h-100">
+          <img src="{{ free_chapter_book.thumbnail.url }}" class="img-fluid book-thumbnail" alt="{{ free_chapter_book.title }}">
+          <h5>{{ free_chapter_book.title }}</h5>
+          <p>{{ free_chapter_book.author }}</p>
+          <span class="btn btn-primary mt-2">Read Now</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Left Promo: Coming Soon (moved to right) -->
+    <div class="col-12 col-sm-6 col-md-3">
+      <a href="{% url 'catalog' %}?tag=coming-soon" class="text-decoration-none">
+        <div class="promo-card text-center">
+          <h5 class="promo-title">Coming Soon</h5>
+          <div class="promo-image">
+            <img src="{% static 'images/coming-soon.webp' %}" alt="Coming Soon" class="img-fluid">
+          </div>
+          <p class="promo-text">A magical new tale arriving <strong>Sept 2025</strong>.</p>
+        </div>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- Member’s Lounge – Current Read -->
+  <section class="members-lounge my-5">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 text-center text-md-start">
+        <h2 class="section-title mb-2 mb-md-0">Member’s Lounge — Current Read</h2>
+
+        {% if user.is_authenticated %}
+          <span class="welcome-chip">Welcome back, Member!</span>
+        {% else %}
+          <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-outline-stargold">
+            Join Now
+          </a>
+        {% endif %}
+      </div>
+
+      {% if members_pick_book %}
+      <div class="ml-card">
+        <div class="row g-4 align-items-center">
+          <div class="col-12 col-md-4 text-center">
+            <img src="{{ members_pick_book.thumbnail.url }}" alt="{{ members_pick_book.title }}" class="img-fluid ml-cover">
+          </div>
+
+          <div class="col-12 col-md-8 text-center text-md-start">
+            <h3 class="ml-title">{{ members_pick_book.title }}</h3>
+            <p class="ml-author">by {{ members_pick_book.author }}</p>
+            <p class="ml-blurb">{{ members_pick_book.description|truncatechars:220 }}</p>
+
+            <div class="d-flex flex-column flex-sm-row flex-wrap gap-2 mt-2 justify-content-center justify-content-md-start">
+              <a href="{% url 'book_detail' members_pick_book.id %}" class="btn btn-stargold">Read Details</a>
+
+              {% if user.is_authenticated %}
+                <form method="post" action="{% url 'book_detail' members_pick_book.id %}">
+                  {% csrf_token %}
+                  <button type="submit" name="add_to_cart" class="btn btn-outline-stargold">
+                    Add to Cart (–10%)
+                  </button>
+                </form>
+              {% else %}
+                <a href="{% url 'login' %}?next={% url 'book_detail' members_pick_book.id %}" class="btn btn-outline-stargold">
+                  Log in for –10%
+                </a>
+              {% endif %}
+            </div>
+
+            {% if not user.is_authenticated %}
+              <div class="ml-lock-hint mt-3">✨ Members save 10% on the current read.</div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% else %}
+        <div class="ml-card p-4 text-center">
+          <p class="mb-0">Our current read will be revealed soon. Check back shortly!</p>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+</div>
+{% endblock %}

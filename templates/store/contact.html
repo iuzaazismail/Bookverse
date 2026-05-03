@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/store.css' %}">
+{% endblock %}
+{% block title %}Contact Us{% endblock %}
+
+{% block content %}
+<section class="contact-banner">
+    <h1>Contact Us</h1>
+</section>
+
+<section class="contact-section">
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+            <div class="alert alert-success" role="alert">
+              {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    <div class="contact-info">
+        <h2>Get in Touch</h2>
+        <p><strong>Address:</strong> 123 Vintage Lane, Booktown</p>
+        <p><strong>Phone:</strong> +960 123 4567</p>
+        <p><strong>Email:</strong> info@inkandether.com</p>
+        <p><strong>Hours:</strong> Mon–Sat: 10am – 6pm</p>
+    </div>
+
+    <div class="contact-form">
+        <h2>Send Us a Message</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="button-wrapper">
+                <button type="submit">Send Message</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    const alert = document.querySelector('.alert');
+    if(alert){
+      setTimeout(function(){
+        alert.style.transition = "opacity 0.5s ease";
+        alert.style.opacity = 0;
+        setTimeout(()=>alert.remove(), 500);
+      }, 3000);
+    }
+  });
+</script>
+{% endblock %}

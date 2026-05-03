@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/store.css' %}">
+{% endblock %}
+
+{% block title %}About Us - BookVerse{% endblock %}
+
+{% block content %}
+<!-- Banner -->
+<div class="about-banner">
+    <img src="{% static 'images/about-banner.png' %}" alt="About Us Banner" class="img-fluid w-100">
+</div>
+
+<!-- About Content -->
+<section class="about-section text-center">
+    <h1>About BookVerse</h1>
+    <p>
+        BookVerse is a magical haven for book lovers, offering rare, indie, and international treasures
+        from around the world. Our shelves are filled with stories waiting to be discovered, from timeless
+        classics to modern masterpieces.
+    </p>
+
+    <div class="about-divider"></div>
+
+    <h3>Our Mission</h3>
+    <p>To connect readers with books that inspire, challenge, and transport them into new worlds.</p>
+
+    <h3>Our Vision</h3>
+    <p>To be the leading online destination for book lovers seeking unique and unforgettable reads.</p>
+</section>
+{% endblock %}

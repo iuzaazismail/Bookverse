@@ -1,0 +1,407 @@
+/* Base Reset & Setup */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #F3E9D2; /* Parchment Glow */
+  color: #1F1B24; /* Midnight Ash */
+  font-family: 'Crimson Pro', serif;
+  line-height: 1.7;
+  padding: 0;
+  margin: 0;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: #F3E9D2; /* Parchment Glow */
+  border-radius: 0;
+}
+
+header, nav, footer, main {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+header {
+  text-align: center;
+  background-color: #1F1B24; /* Midnight Ash */
+  padding: 2.5rem 0 2rem;
+}
+
+.logo {
+  font-family: 'Rosarivo', serif;
+  font-size: 2.5rem;
+  color: #F3E9D2; /* Parchment Glow */
+}
+
+.logo span {
+  color: #A99ABF; /* Smoky Lavender */
+  font-style: italic;
+}
+
+.tagline {
+  font-family: 'WindSong', cursive;
+  font-size: 1.5rem;
+  color: #D6A758; /* Star Gold */
+  margin-top: 0.3rem;
+}
+
+/* Navigation */
+nav {
+  background-color: #4C2A4D; /* Ink Plum */
+  padding: 15px 0;
+  margin: 0 auto;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+nav a {
+  color: #F3E9D2; /* Parchment Glow */
+  text-decoration: none;
+  font-family: 'Forum', serif;
+  font-size: 1.1rem;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #D6A758; /* Star Gold */
+  text-shadow: 0 0 5px #D6A758, 0 0 10px #D6A758;
+}
+
+/* Align Cart icon with other links */
+nav ul li a {
+  display: flex;
+  align-items: center;
+  gap: 5px; /* space between text and icon if needed */
+}
+/* Login button style */
+nav a.login-link {
+  color: #D6A758; /* Starlight */
+  font-weight: bold;
+  text-shadow: 0 0 5px rgba(214, 167, 88, 0.6);
+}
+
+nav a.login-link:hover {
+  color: #F3E9D2; /* Parchment Glow */
+  text-shadow: 0 0 8px #D6A758, 0 0 15px #D6A758, 0 0 25px #D6A758;
+}
+
+/* Optional: Logout subtle style */
+nav a.logout-link {
+  color: #A99ABF; /* Smoky Lavender */
+}
+
+nav a.logout-link:hover {
+  color: #D6A758;
+  text-shadow: 0 0 5px #D6A758;
+}
+
+nav form button {
+  color: #F3E9D2; /* Parchment Glow */
+  text-decoration: none;
+  font-family: 'Forum', serif;
+  font-size: 1.1rem;
+  transition: color 0.3s ease;
+}
+
+nav form button:hover {
+  color: #D6A758; /* Star Gold */
+  text-shadow: 0 0 5px #D6A758, 0 0 10px #D6A758;
+}
+
+.nav-link.admin-link {
+    background-color: #4C2A4D; /* Ink Plum */
+    color: #F3E9D2; /* Parchment Glow */
+    border-radius: 4px;
+    padding: 5px 10px;
+}
+.nav-link.admin-link:hover {
+    background-color: #D6A758; /* Star Gold */
+    color: #1F1B24; /* Midnight Ash */
+}
+
+.navbar-toggler {
+  border-color: #F3E9D2; 
+}
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,...");
+}
+
+/* Search Section */
+.search-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 3rem;
+}
+
+.search-section input {
+  padding: 10px;
+  width: 300px;
+  border: 1px solid #4C2A4D;
+  border-radius: 5px;
+  font-family: 'Crimson Pro', serif;
+  background-color: #FFF9F1;
+  color: #1F1B24;
+}
+
+.search-section button {
+  padding: 10px 15px;
+  background-color: #D6A758;
+  color: #1F1B24;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: 'Forum', serif;
+}
+
+.search-section button:hover {
+  background-color: #A99ABF;
+  color: #FFF;
+}
+
+/* Main Sections */
+main {
+  display: grid;
+  gap: 3rem;
+  padding: 0 10%;
+}
+
+.home-section h2 {
+  font-family: 'Forum', serif;
+  color: #4C2A4D;
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 2px dotted #A99ABF;
+  display: inline-block;
+}
+
+.home-section p {
+  font-size: 1.1rem;
+  color: #1F1B24;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  margin-top: 4rem;
+  padding: 1.5rem 0;
+  background-color: #1F1B24; /* Midnight Ash */
+  color: #F3E9D2; /* Parchment Glow */
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.9rem;
+}
+
+/* Decorative divider */
+.about-divider {
+    width: 80px;
+    height: 3px;
+    background-color: #D6A758;
+    margin: 2rem auto;
+    border-radius: 2px;
+}
+
+/* === Ink & Ether Theme Buttons === */
+.btn-primary,
+#buyButton {
+    background-color: #4C2A4D !important; /* Ink Plum */
+    border-color: #4C2A4D !important;
+    color: #F3E9D2 !important; /* Parchment Glow text */
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15),
+                0 4px 12px rgba(214,167,88,0.25); /* Star Gold glow */
+}
+.btn-primary:hover,
+#buyButton:hover {
+    background-color: #D6A758 !important; /* Star Gold */
+    border-color: #D6A758 !important;
+    color: #1F1B24 !important; /* Midnight Ash */
+}
+
+.btn-outline-secondary {
+    color: #4C2A4D !important;
+    border-color: #4C2A4D !important;
+}
+.btn-outline-secondary:hover {
+    background-color: #4C2A4D !important;
+    color: #F3E9D2 !important;
+}
+
+.btn-outline-primary {
+    color: #A99ABF !important; /* Smoky Lavender */
+    border-color: #A99ABF !important;
+}
+.btn-outline-primary:hover {
+    background-color: #A99ABF !important;
+    color: #F3E9D2 !important;
+}
+
+/* === Modal Buttons Matching Theme === */
+.modal .btn-primary {
+    background-color: #4C2A4D !important; /* Ink Plum */
+    border-color: #4C2A4D !important;
+    color: #F3E9D2 !important; /* Parchment Glow */
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15),
+                0 4px 12px rgba(214,167,88,0.25);
+}
+.modal .btn-primary:hover {
+    background-color: #D6A758 !important; /* Star Gold */
+    border-color: #D6A758 !important;
+    color: #1F1B24 !important; /* Midnight Ash */
+}
+
+.modal .btn-outline-secondary {
+    color: #4C2A4D !important;
+    border-color: #4C2A4D !important;
+}
+.modal .btn-outline-secondary:hover {
+    background-color: #4C2A4D !important;
+    color: #F3E9D2 !important;
+}
+
+/* ===== Custom Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 18px;
+}
+::-webkit-scrollbar-track {
+  background: #1F1B24;
+}
+::-webkit-scrollbar-thumb {
+  background: #D6A758;
+  border-radius: 10px;
+  border: 3px solid #1F1B24;
+  transition: all 0.3s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A99ABF;
+  box-shadow: 0 0 6px #A99ABF, 0 0 12px #A99ABF;
+}
+* {
+  scrollbar-width: auto;
+  scrollbar-color: #D6A758 #1F1B24;
+}
+
+/* ABOUT PAGE */
+.about-banner img {
+    height: 350px;
+    object-fit: cover;
+    border-bottom: 5px solid #D6A758;
+}
+.about-section {
+    background-color: #F3E9D2;
+    color: #4C2A4D;
+    padding: 3rem 1rem;
+    font-family: 'Georgia', serif;
+}
+.about-section h1,
+.about-section h3 {
+    font-family: 'Garamond', serif;
+    color: #4C2A4D;
+}
+.about-section h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+.about-section h3 {
+    margin-top: 2rem;
+    color: #D6A758;
+}
+.about-section p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    max-width: 750px;
+    margin: auto;
+}
+
+/* CONTACT PAGE */
+.contact-banner {
+    background-color: transparent;
+    color: #4C2A4D;
+    text-align: center;
+    font-family: 'Rosarivo', serif;
+    font-size: 2.5rem;
+    font-weight: normal;
+    padding: 1rem 0;
+}
+.contact-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding: 2rem;
+    background-color: #F3E9D2;
+    color: #1F1B24;
+}
+.contact-info, 
+.contact-form {
+    flex: 1 1 300px;
+    background: #1F1B24;
+    color: #F3E9D2;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    border: 3px solid transparent;
+    background-image: linear-gradient(#1F1B24, #1F1B24),
+                      linear-gradient(45deg, #4C2A4D, #D6A758);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+}
+.contact-info:hover,
+.contact-form:hover {
+    box-shadow: 0 0 12px 3px rgba(214, 167, 88, 0.6), 
+                0 0 24px 6px rgba(76, 42, 77, 0.5);
+    transition: box-shadow 0.3s ease;
+}
+.contact-info h2,
+.contact-form h2 {
+    color: #D6A758;
+    font-family: 'Rosarivo', serif;
+    text-align: center;
+}
+.contact-form button {
+    background-color: #D6A758;
+    color: #1F1B24;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.contact-form button:hover {
+    background-color: #A99ABF;
+    color: #fff;
+}
+.contact-info {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.2rem;
+}
+.contact-info h2 {
+    margin-bottom: 1rem;
+}
+.contact-info p {
+    margin: 0;
+    line-height: 1.6;
+}
+.button-wrapper {
+    display: flex;
+    justify-content: center;
+}
+

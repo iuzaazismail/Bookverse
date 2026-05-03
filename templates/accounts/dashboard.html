@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/accounts.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1 class="dashboard-title">Welcome back, {{ user.username }} ✨</h1>
+
+    <section class="dashboard-section">
+        <h2>Profile Info</h2>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Member since:</strong> {{ user.date_joined|date:"F j, Y" }}</p>
+    </section>
+
+    <!-- Recent Orders -->
+    <div class="dashboard-section">
+      <h2>Recent Orders</h2>
+      {% if recent_orders %}
+        <ul>
+          {% for order in recent_orders %}
+            <li>
+              Order #{{ order.id }} — {{ order.created_at|date:"M d, Y" }} — 
+              Total: MVR {{ order.get_total_price }}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No recent orders.</p>
+      {% endif %}
+    </div>
+
+    <!-- Saved Items -->
+    <div class="dashboard-section">
+      <h2>Saved Items</h2>
+      {% if saved_items %}
+        <ul>
+          {% for item in saved_items %}
+            <li>{{ item.title }} by {{ item.author }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No saved items.</p>
+      {% endif %}
+    </div>
+    
+    <div class="dashboard-links">
+        <a href="{% url 'catalog' %}" class="btn">Browse Catalog</a>
+        <a href="{% url 'cart' %}" class="btn">View Cart</a>
+        <a href="{% url 'logout' %}" class="btn btn-logout">Log Out</a>
+    </div>
+</div>
+{% endblock %}
